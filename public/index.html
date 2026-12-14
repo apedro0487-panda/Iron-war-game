@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#101a20" />
+  <meta name="description" content="IRON FRONT: DOMINION — browser-based tactical strategy game." />
+  <title>IRON FRONT: DOMINION</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <main id="mainMenu" class="main-menu screen">
+    <header class="menu-topbar">
+      <div class="brand-lockup">
+        <div class="brand-mark"><span></span><span></span><span></span></div>
+        <div><div class="brand-name">IRON FRONT</div><div class="brand-sub">TACTICAL COMMAND SYSTEM</div></div>
+      </div>
+      <div class="topbar-status"><i class="status-dot"></i> COMMAND NETWORK ONLINE</div>
+    </header>
+
+    <section class="hero-section">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-line"></span> GLOBAL CONFLICT SIMULATION / 01</div>
+        <h1>IRON FRONT<span>:</span><br><em>DOMINION</em></h1>
+        <p class="hero-lead">전장을 읽고, 보급선을 장악하고,<br>당신의 전략으로 전역의 판도를 바꾸십시오.</p>
+        <div class="hero-actions">
+          <button id="singleBtn" class="btn btn-primary"><span class="btn-icon">▶</span> 싱글 플레이 시작 <span class="btn-arrow">↗</span></button>
+          <button id="multiBtn" class="btn btn-outline"><span class="btn-icon">◎</span> 온라인 대전</button>
+        </div>
+        <div class="hero-meta">
+          <div><span class="meta-label">전투 방식</span><strong>TURN-BASED TACTICS</strong></div>
+          <div><span class="meta-label">전장 규모</span><strong>10 × 8 SECTORS</strong></div>
+          <div><span class="meta-label">작전 인원</span><strong>1 — 2 COMMANDERS</strong></div>
+        </div>
+      </div>
+      <div class="hero-visual" aria-label="전술 지도 일러스트">
+        <div class="radar-ring ring-a"></div><div class="radar-ring ring-b"></div><div class="radar-ring ring-c"></div>
+        <div class="map-orbit orbit-a"></div><div class="map-orbit orbit-b"></div>
+        <div class="visual-grid"></div>
+        <div class="terrain-mass mass-a"></div><div class="terrain-mass mass-b"></div><div class="terrain-mass mass-c"></div>
+        <div class="route route-a"></div><div class="route route-b"></div>
+        <div class="map-marker marker-a"><b>ALPHA</b><i></i></div>
+        <div class="map-marker marker-b"><b>BRAVO</b><i></i></div>
+        <div class="map-marker marker-c"><b>DEPOT 04</b><i></i></div>
+        <div class="coordinate coordinate-one">48° 12' N<br>16° 22' E</div>
+        <div class="coordinate coordinate-two">SECTOR 07 / GRID K-4</div>
+        <div class="visual-caption"><span class="caption-pulse"></span> LIVE THEATER OVERVIEW <small>MAP DATA / CLASSIFIED</small></div>
+        <div class="compass">N<span>▲</span><div></div><small>S</small></div>
+      </div>
+    </section>
+
+    <section class="briefing-strip">
+      <div class="briefing-heading"><span>MISSION BRIEF</span><b>작전 개요</b></div>
+      <article><span class="brief-number">01</span><div><b>거점 확보</b><p>중계 거점을 점령해 보급 크레딧을 확보하십시오.</p></div></article>
+      <article><span class="brief-number">02</span><div><b>전력 운용</b><p>보병·전차·자주포를 조합해 전선을 구축하십시오.</p></div></article>
+      <article><span class="brief-number">03</span><div><b>전역 통제</b><p>거점 2곳 또는 적 사령부를 장악하면 승리합니다.</p></div></article>
+    </section>
+    <footer class="menu-footer"><span>IRON FRONT: DOMINION <i>© 2026</i></span><span>STRATEGY IS THE ULTIMATE WEAPON</span><span>BUILD 1.0.0 / BROWSER EDITION</span></footer>
+  </main>
+
+  <section id="gameScreen" class="game-screen screen hidden">
+    <header class="game-topbar">
+      <button id="backToMenu" class="mini-brand" title="메인 메뉴"><span class="mini-mark">IF</span><span>IRON FRONT <small>DOMINION</small></span></button>
+      <div class="operation-title"><span>OPERATION</span><strong>IRON VEIL</strong></div>
+      <div class="turn-indicator"><span class="live-dot"></span><span id="turnLabel">TURN 01</span><b id="phaseLabel">BLUE COMMAND</b></div>
+      <div class="topbar-right"><span id="connectionLabel" class="connection-label">LOCAL SIMULATION</span><button id="endTurnTop" class="btn btn-top">작전 종료 <span>→</span></button></div>
+    </header>
+
+    <div class="game-shell">
+      <div class="command-hud">
+        <div class="hud-faction"><span class="faction-emblem blue-emblem">B</span><div><small>FRIENDLY FORCE</small><strong id="blueName">BLUE COMMAND</strong></div></div>
+        <div class="hud-stat"><small>보급 크레딧</small><strong><span class="credit-symbol">◆</span><b id="blueCredits">8</b></strong></div>
+        <div class="hud-stat"><small>통제 거점</small><strong><b id="blueObjectives">0</b><span class="stat-unit">/ 3</span></strong></div>
+        <div class="hud-separator"></div>
+        <div class="hud-stat enemy-stat"><small>적 보급</small><strong><span class="credit-symbol red-credit">◆</span><b id="redCredits">8</b></strong></div>
+        <div class="hud-stat enemy-stat"><small>적 통제 거점</small><strong><b id="redObjectives">0</b><span class="stat-unit">/ 3</span></strong></div>
+        <div class="hud-faction enemy-faction"><span class="faction-emblem red-emblem">R</span><div><small>HOSTILE FORCE</small><strong id="redName">RED COMMAND</strong></div></div>
+      </div>
+
+      <div class="battle-layout">
+        <section class="map-panel panel">
+          <div class="panel-heading map-heading">
+            <div><span class="section-kicker">TACTICAL DISPLAY / GRID 10 × 8</span><h2>전술 작전 지도 <small>THEATER MAP</small></h2></div>
+            <div class="map-heading-right"><span class="map-coord">MAP REF. 7C-IRON-04</span><span class="zoom-label">100%</span></div>
+          </div>
+          <div class="map-toolbar"><div class="map-legend"><span><i class="legend-dot blue"></i> 아군</span><span><i class="legend-dot red"></i> 적군</span><span><i class="legend-dot relay"></i> 중계 거점</span></div><div class="terrain-key">지형 효과 <b>숲 · 언덕 · 도시 = 방어 보너스</b></div></div>
+          <div class="map-frame"><div id="battleMap" class="battle-map" aria-label="전술 지도"></div><div class="map-frame-corner corner-tl"></div><div class="map-frame-corner corner-br"></div></div>
+          <div class="map-footer"><span><i class="footer-crosshair">⌖</i> GRID COORDINATES ACTIVE</span><span id="mapHint">아군 유닛을 선택해 이동 또는 공격하십시오.</span><span>NO FOG OF WAR</span></div>
+        </section>
+
+        <aside class="command-panel">
+          <section class="panel selected-panel">
+            <div class="panel-heading compact-heading"><div><span class="section-kicker">UNIT STATUS / DETAIL</span><h2>선택 유닛 <small>UNIT INFO</small></h2></div><span id="selectedBadge" class="status-chip">STANDBY</span></div>
+            <div id="selectedInfo" class="selected-info empty-selection"><div class="empty-crosshair">⌖</div><b>유닛이 선택되지 않았습니다</b><p>지도에서 아군 부대를 선택하십시오.</p></div>
+            <div id="unitActions" class="unit-actions hidden"><div class="unit-action-hint" id="unitActionHint"></div><div class="action-state-row"><span id="moveState">MOVE — READY</span><span id="attackState">ATTACK — READY</span></div></div>
+          </section>
+
+          <section class="panel recruit-panel">
+            <div class="panel-heading compact-heading"><div><span class="section-kicker">REINFORCEMENTS / DEPLOY</span><h2>증원 배치 <small>UNIT PRODUCTION</small></h2></div><span class="supply-tag">HQ</span></div>
+            <div class="recruit-grid">
+              <button class="recruit-btn" data-recruit="infantry"><span class="recruit-icon infantry-icon">I</span><span class="recruit-copy"><b>보병</b><small>INFANTRY</small></span><span class="recruit-cost">◆ 4</span></button>
+              <button class="recruit-btn" data-recruit="tank"><span class="recruit-icon tank-icon">T</span><span class="recruit-copy"><b>전차</b><small>ARMOR</small></span><span class="recruit-cost">◆ 7</span></button>
+              <button class="recruit-btn" data-recruit="artillery"><span class="recruit-icon artillery-icon">A</span><span class="recruit-copy"><b>자주포</b><small>ARTILLERY</small></span><span class="recruit-cost">◆ 6</span></button>
+              <button class="recruit-btn" data-recruit="recon"><span class="recruit-icon recon-icon">R</span><span class="recruit-copy"><b>정찰차</b><small>RECON</small></span><span class="recruit-cost">◆ 5</span></button>
+            </div>
+            <p class="recruit-note">사령부 주변에 빈 공간이 있어야 배치할 수 있습니다.</p>
+          </section>
+
+          <section class="panel log-panel">
+            <div class="panel-heading compact-heading"><div><span class="section-kicker">COMMAND FEED / ENCRYPTED</span><h2>전투 기록 <small>MISSION LOG</small></h2></div><span class="log-live"><i></i> LIVE</span></div>
+            <div id="missionLog" class="mission-log"></div>
+          </section>
+
+          <div class="bottom-actions"><button id="endTurnBtn" class="btn btn-primary end-turn-btn">작전 종료 <span>→</span></button><button id="helpBtn" class="help-btn" title="게임 규칙">?</button></div>
+        </aside>
+      </div>
+      <footer class="game-footer"><span>IRON FRONT / TACTICAL OPERATIONS DIVISION</span><span id="footerMode">SINGLE PLAYER / AI COMMAND</span><span>SECURE CHANNEL · ACTIVE</span></footer>
+    </div>
+  </section>
+
+  <div id="lobbyModal" class="modal-backdrop hidden">
+    <div class="modal-card lobby-card">
+      <button class="modal-close" data-close="lobbyModal">×</button>
+      <div class="modal-kicker">MULTIPLAYER COMMAND NETWORK</div>
+      <h2>온라인 대전 <span>DEPLOY</span></h2>
+      <p class="modal-description">새 작전 방을 만들거나 친구가 공유한 작전 코드를 입력하십시오.</p>
+      <label class="field-label" for="playerName">지휘관 호출명</label>
+      <input id="playerName" class="text-field" maxlength="22" placeholder="예: ALPHA COMMAND" value="BLUE COMMAND" />
+      <div class="lobby-actions"><button id="createRoomBtn" class="btn btn-primary">새 방 만들기 <span>↗</span></button><div class="or-divider"><span>OR</span></div><label class="field-label" for="roomCode">참가 코드</label><div class="join-row"><input id="roomCode" class="text-field code-field" maxlength="6" placeholder="6자리 코드" /><button id="joinRoomBtn" class="btn btn-outline">참가</button></div></div>
+      <div id="lobbyMessage" class="lobby-message" aria-live="polite"></div>
+      <div id="waitingRoom" class="waiting-room hidden"><span class="waiting-pulse"></span><small>WAITING FOR OPPONENT</small><strong id="waitingCode">------</strong><button id="copyCodeBtn" class="copy-code-btn">코드 복사</button><p>상대 플레이어에게 위 코드를 공유하십시오.</p></div>
+      <div class="network-note"><i>ⓘ</i> 멀티플레이는 게임 서버에 연결된 두 플레이어가 같은 방 코드로 참가하는 방식입니다.</div>
+    </div>
+  </div>
+
+  <div id="helpModal" class="modal-backdrop hidden"><div class="modal-card help-card"><button class="modal-close" data-close="helpModal">×</button><div class="modal-kicker">FIELD MANUAL / REV 1.0</div><h2>작전 매뉴얼 <span>FIELD GUIDE</span></h2><div class="manual-grid"><article><b>01 / 이동</b><p>아군 유닛을 선택한 뒤 파란색으로 표시된 이동 가능 칸을 클릭하십시오. 숲·언덕·도시는 이동력이 더 소모됩니다.</p></article><article><b>02 / 공격</b><p>아군 유닛을 선택하고 사거리 안의 적 유닛을 클릭하십시오. 자주포는 최대 3칸 거리에서 공격할 수 있습니다.</p></article><article><b>03 / 거점 점령</b><p>보병 또는 정찰차를 중계 거점에 이동시키면 자동 점령됩니다. 거점은 매 턴 추가 보급을 제공합니다.</p></article><article><b>04 / 승리 조건</b><p>세 거점 중 두 곳을 점령하거나 적 사령부(HQ)를 파괴하면 즉시 승리합니다.</p></article><article><b>05 / 증원</b><p>사령부에서 보급 크레딧을 사용해 유닛을 생산할 수 있습니다. 유닛은 사령부 주변의 빈 칸에 배치됩니다.</p></article><article><b>06 / 턴 진행</b><p>각 유닛은 턴마다 한 번 이동하고 한 번 공격할 수 있습니다. 모든 작전을 마쳤다면 '작전 종료'를 누르십시오.</p></article></div><button class="btn btn-primary modal-ok" data-close="helpModal">확인 <span>→</span></button></div></div>
+
+  <div id="resultModal" class="modal-backdrop hidden"><div class="modal-card result-card"><div class="result-kicker">OPERATION COMPLETE</div><div id="resultSeal" class="result-seal">VICTORY</div><h2 id="resultTitle">작전 승리</h2><p id="resultText"></p><button id="resultBackBtn" class="btn btn-primary">메인 메뉴로 <span>→</span></button></div></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

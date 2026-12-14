@@ -1,0 +1,14 @@
+{
+  "name": "iron-front-dominion",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Browser-based tactical strategy game with single-player AI and room-based multiplayer.",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node tests/smoke-test.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
